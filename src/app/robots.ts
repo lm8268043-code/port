@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://bhumikatewari.com/sitemap.xml', // Placeholder URL
+    sitemap: 'https://bhumikatewari.vercel.app/sitemap.xml',
   };
 }

@@ -1,42 +1,62 @@
-"use client";
+'use client';
 
-import { motion } from "framer-motion";
-import { personalData } from "@/lib/data";
+import { motion } from 'framer-motion';
+import { portfolioData } from '../lib/data';
+import Section from './Section';
+import { CheckCircle2 } from 'lucide-react';
 
 export default function About() {
   return (
-    <section id="about" className="py-20 md:py-32 bg-white dark:bg-black">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <Section id="about" title="About Me" subtitle="Get to know me better">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, x: -20 }}
+          whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="max-w-3xl mx-auto"
+          className="bg-white/5 p-8 rounded-2xl border border-white/10 backdrop-blur-sm"
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">About Me</h2>
-          
-          <div className="space-y-6 text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-            <p>{personalData.about.summary}</p>
+          <p className="text-gray-300 leading-relaxed text-lg mb-6">
+            {portfolioData.about.summary}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {portfolioData.personal.location && (
+               <span className="px-3 py-1 text-sm bg-blue-500/10 text-blue-400 rounded-full border border-blue-500/20">
+                 📍 {portfolioData.personal.location}
+               </span>
+            )}
+            {portfolioData.education.map((edu, idx) => (
+               <span key={idx} className="px-3 py-1 text-sm bg-purple-500/10 text-purple-400 rounded-full border border-purple-500/20">
+                 🎓 {edu.degree}
+               </span>
+            ))}
           </div>
+        </motion.div>
 
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-            {personalData.about.highlights.map((item, index) => (
+        <motion.div
+          initial={{ opacity: 0, x: 20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
+          <h3 className="text-2xl font-semibold mb-6">Key Highlights</h3>
+          <div className="space-y-4">
+            {portfolioData.about.highlights.map((highlight, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1, duration: 0.5 }}
-                className="flex items-start space-x-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800"
+                transition={{ duration: 0.3, delay: 0.1 * index }}
+                className="flex items-start gap-3"
               >
-                <div className="w-2 h-2 mt-2.5 rounded-full bg-blue-600 flex-shrink-0" />
-                <span className="text-base text-slate-700 dark:text-slate-300">{item}</span>
+                <CheckCircle2 className="text-green-500 mt-1 flex-shrink-0" />
+                <span className="text-gray-300">{highlight}</span>
               </motion.div>
             ))}
           </div>
         </motion.div>
       </div>
-    </section>
+    </Section>
   );
 }

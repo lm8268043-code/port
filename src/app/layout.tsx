@@ -1,21 +1,19 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Bhumika Tewari | Full-Stack Developer & AI Engineer",
-  description: "Portfolio of Bhumika Tewari - Full-Stack Developer, AI/ML Engineer, and Data Engineer.",
-  keywords: ["Full-Stack Developer", "AI Engineer", "Data Engineer", "React", "Next.js", "Python", "Portfolio"],
+  title: "Bhumika Tewari | Full-Stack & AI Engineer",
+  description: "Portfolio of Bhumika Tewari - Full-Stack Developer, AI/ML Engineer, and Cybersecurity enthusiast.",
+  keywords: ["Bhumika Tewari", "Full-Stack Developer", "AI Engineer", "Machine Learning", "Cybersecurity", "Next.js", "React", "Data Engineering"],
 };
 
 export default function RootLayout({
@@ -25,10 +23,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
-      >
-        {children}
+      <body className={`${inter.variable} antialiased min-h-screen flex flex-col`}>
+        <Navbar />
+        <main className="flex-grow">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );

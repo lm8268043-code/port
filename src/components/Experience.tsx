@@ -1,56 +1,50 @@
-"use client";
+'use client';
 
-import { motion } from "framer-motion";
-import { personalData } from "@/lib/data";
+import { motion } from 'framer-motion';
+import { portfolioData } from '../lib/data';
+import Section from './Section';
+import { Briefcase } from 'lucide-react';
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-20 md:py-32 bg-slate-50 dark:bg-slate-950/50">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Work Experience</h2>
-        </motion.div>
-
-        <div className="relative border-l-2 border-slate-200 dark:border-slate-800 ml-3 md:ml-6 space-y-12">
-          {personalData.experience.map((item, index) => (
+    <Section id="experience" title="Work Experience" subtitle="My professional journey">
+      <div className="max-w-3xl mx-auto">
+        <div className="relative border-l border-white/10 ml-3 md:ml-6 space-y-12 pb-4">
+          {portfolioData.experience.map((exp, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.1, duration: 0.5 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
               className="relative pl-8 md:pl-12"
             >
-              <div className="absolute -left-[9px] top-0 p-1 bg-white dark:bg-black border-2 border-blue-600 rounded-full">
-                <div className="w-2 h-2 bg-blue-600 rounded-full" />
+              <div className="absolute -left-[9px] top-0 h-5 w-5 rounded-full border-2 border-blue-500 bg-black flex items-center justify-center">
+                 <div className="w-2 h-2 rounded-full bg-blue-500" />
               </div>
               
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white">
-                  {item.role}
-                </h3>
-                <span className="text-sm font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-900 px-3 py-1 rounded-full mt-2 sm:mt-0 w-fit">
-                  {item.period}
+                <h3 className="text-xl font-bold text-white">{exp.role}</h3>
+                <span className="text-sm text-gray-400 font-mono mt-1 sm:mt-0 bg-white/5 px-2 py-1 rounded">
+                  {exp.period}
                 </span>
               </div>
               
-              <div className="text-lg font-medium text-blue-600 mb-4">
-                {item.company}
+              <div className="text-blue-400 font-medium mb-3 flex items-center gap-2">
+                <Briefcase size={16} />
+                {exp.company}
+                <span className="text-xs text-gray-500 border border-gray-700 px-2 py-0.5 rounded-full">
+                  {exp.type}
+                </span>
               </div>
               
-              <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                {item.description}
+              <p className="text-gray-300 leading-relaxed">
+                {exp.description}
               </p>
             </motion.div>
           ))}
         </div>
       </div>
-    </section>
+    </Section>
   );
 }
